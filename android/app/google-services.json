@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "16198105383",
+    "project_id": "blood-donation-2726a",
+    "storage_bucket": "blood-donation-2726a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:16198105383:android:3513d093a6fba322b59102",
+        "android_client_info": {
+          "package_name": "com.example.untitled"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1tKsCIki_J3UaIJHioI9UfCP06Lpdol8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:16198105383:android:be6938cf831a1751b59102",
+        "android_client_info": {
+          "package_name": "flutter.project.blood_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1tKsCIki_J3UaIJHioI9UfCP06Lpdol8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
