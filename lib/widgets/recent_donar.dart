@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-
-import '../post_details_screen/post_details_screen.dart';
+import 'package:untitled/blood_donar/bloodDonarScreen.dart';
 import '../profile_details_screen/profile_details_screen.dart';
 import '../search_widget/blood_widgets.dart';
 
@@ -19,20 +18,29 @@ class RecentDonar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if (vis!)
-        const ScreenTitle("Recent Blood Donars"),
+
+        Visibility(
+          child: TextButton(onPressed:() {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => BloodDonarSecreen()),
+            );
+          }, child: Text("Recent Blood Donars", style: TextStyle(color: Colors.black ),)) ,visible: vis!, ) ,
 
         StreamBuilder<QuerySnapshot>(
-          stream: group == null
-              ? FirebaseFirestore.instance
-              .collection('donors')
-              .limit(3)
-              .snapshots()
-              : FirebaseFirestore.instance
-              .collection('donors')
-              .where('blood', isEqualTo: group)
-              .snapshots(),
+          stream: () {
+            Query query = FirebaseFirestore.instance.collection('donors');
 
+            if (group != null) {
+              query = query.where('blood', isEqualTo: group);
+            }
+
+            if (vis == true) {
+              query = query.limit(3);
+            }
+
+            return query.snapshots();
+          }(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -63,7 +71,7 @@ class RecentDonar extends StatelessWidget {
 
                 return RequestCard(
                   title: data['name'] ?? 'Unknown',
-                  phone: true,
+                  phone: data['phone'],
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(

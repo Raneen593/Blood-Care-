@@ -180,6 +180,8 @@ class ProfileDetailsScreen extends StatelessWidget {
                               'Mobile',
                               phone.isNotEmpty ? phone : 'Not set',
                             ),
+                            // عشان ما يظهرش لكل الناس
+                            if (isMyProfile)
                             _buildInfoRow(
                               Icons.email_outlined,
                               'Email',

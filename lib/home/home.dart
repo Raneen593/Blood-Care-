@@ -29,12 +29,6 @@ class _homeState extends State<home> {
     "Create Post ",
     "Blood Given",
   ];
-  List<String> about = [
-    "120 post ",
-    "120 post",
-    "it's Easy! 3 step",
-    "it's Easy! 1 step ",
-  ];
   List<FaIcon> iccon = [
     const FaIcon(FontAwesomeIcons.droplet, color: Colors.red),
     const FaIcon(FontAwesomeIcons.kitMedical, color: Colors.red),
@@ -191,51 +185,95 @@ class _homeState extends State<home> {
             ),
             const SizedBox(height: 12),
 
-            GridView.builder(
-              itemCount: type.length,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 2,
-              ),
-              itemBuilder: (context, index) {
-                VoidCallback action;
-                if (index == 0) {
-                  action = () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const BloodDonarSecreen(),
-                    ),
-                  );
-                } else if (index == 1) {
-                  action = () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const BloodRequestSecreen(),
-                    ),
-                  );
-                } else if (index == 2) {
-                  action = () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => CreateRequestScreen(),
-                    ),
-                  );
-                } else {
-                  action = () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const CreateDonateScreen(),
-                    ),
-                  );
+
+
+            StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+              stream: FirebaseFirestore.instance
+                  .collection('donors')
+                  .snapshots(),
+              builder: (context, donorsSnapshot) {
+                if (donorsSnapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
                 }
 
-                return ActiveAs(
-                  onTap: action,
-                  type: type[index],
-                  about: about[index],
-                  iccon: iccon[index],
+                if (donorsSnapshot.hasError) {
+                  return const Text("Failed to load donors count");
+                }
+
+                final donorsCount = donorsSnapshot.data!.size;
+
+                return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                  stream: FirebaseFirestore.instance
+                      .collection('requests')
+                      .snapshots(),
+                  builder: (context, requestsSnapshot) {
+                    if (requestsSnapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+
+                    if (requestsSnapshot.hasError) {
+                      return const Text("Failed to load requests count");
+                    }
+
+                    final reqCount = requestsSnapshot.data!.size;
+
+                    final about = [
+                      "$donorsCount Donors",
+                      "$reqCount Requests",
+                      "it's Easy! 3 step",
+                      "it's Easy! 1 step",
+                    ];
+
+                    return GridView.builder(
+                      itemCount: type.length,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        childAspectRatio: 2,
+                      ),
+                      itemBuilder: (context, index) {
+                        VoidCallback action;
+
+                        if (index == 0) {
+                          action = () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const BloodDonarSecreen(),
+                            ),
+                          );
+                        } else if (index == 1) {
+                          action = () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const BloodRequestSecreen(),
+                            ),
+                          );
+                        } else if (index == 2) {
+                          action = () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => CreateRequestScreen(),
+                            ),
+                          );
+                        } else {
+                          action = () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const CreateDonateScreen(),
+                            ),
+                          );
+                        }
+
+                        return ActiveAs(
+                          onTap: action,
+                          type: type[index],
+                          about: about[index],
+                          iccon: iccon[index],
+                        );
+                      },
+                    );
+                  },
                 );
               },
             ),
@@ -256,4 +294,15 @@ class _homeState extends State<home> {
       ),
     );
   }
+}
+
+
+Future<int> getCounts({required String coll }) async {
+  final donorsSnapshot = await FirebaseFirestore.instance
+      .collection(coll)
+      .count()
+      .get();
+
+  return
+    donorsSnapshot.count ?? 0;
 }

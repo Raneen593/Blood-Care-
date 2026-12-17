@@ -22,16 +22,6 @@ class BloodSearchScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [
-          const Padding(
-            padding: EdgeInsets.only(bottom: 10),
-            child: Row(
-              children: [
-                Text('Select place  ', style: TextStyle(fontSize: 11)),
-                Icon(Icons.location_on_outlined, color: bloodRed, size: 15),
-                Text('Dhaka', style: TextStyle(color: bloodRed, fontSize: 11)),
-              ],
-            ),
-          ),
 
           // 1. قسم المتبرعين
           RecentDonar(group: group,vis : true),

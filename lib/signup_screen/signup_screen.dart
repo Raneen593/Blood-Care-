@@ -1,7 +1,8 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import '../profile_setup/personal_info_screen.dart';
+import 'package:untitled/search_widget/blood_widgets.dart';
+import 'package:untitled/signup_screen/varify_mail.dart';
 import '../widgets/custombutton.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -16,30 +17,57 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _isLoading = false;
 
   Future<void> _signup() async {
+    final password = _passwordController.text.trim();
+    bool isStrongPassword(String password) {
+      return password.length >= 8 &&
+          RegExp(r'[A-Z]').hasMatch(password) &&
+          RegExp(r'[a-z]').hasMatch(password) &&
+          RegExp(r'[0-9]').hasMatch(password) &&
+          RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(password);
+    }
+
+    // Validate BEFORE creating the account
+    if (!isStrongPassword(password)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Password must contain at least 8 characters, '
+              'uppercase, lowercase, number and special character.'),
+        ),
+      );
+      return;
+    }
+
     setState(() => _isLoading = true);
+
     try {
-      final cred = await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      final cred =
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: _emailController.text.trim(),
-        password: _passwordController.text.trim(),
+        password: password,
       );
 
-      await FirebaseFirestore.instance
-          .collection('users')
-          .doc(cred.user!.uid)
-          .set({
-            'name': _nameController.text.trim(),
-            'email': _emailController.text.trim(),
-            'createdAt': FieldValue.serverTimestamp(),
-          });
+      // Save the name temporarily in Firebase Auth
+      await cred.user!.updateDisplayName(
+        _nameController.text.trim(),
+      );
+
+      // Send verification email
+      await cred.user!.sendEmailVerification();
 
       if (!mounted) return;
+
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => PersonalInfoScreen()),
+        MaterialPageRoute(
+          builder: (_) => const VerifyEmailScreen(),
+        ),
       );
     } on FirebaseAuthException catch (e) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(e.message ?? 'Signup failed')));
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? 'Signup failed')),
+      );
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -98,6 +126,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   border: OutlineInputBorder(),
                 ),
               ),
+              Text ("Password must contain special char , uppercase , numeric , lowercase char " ,
+              style: TextStyle(
+                color:  bloodRed,fontSize: 12
+              ),),
               SizedBox(height: 24),
               CustomButton(
                 title: 'Sign Up',

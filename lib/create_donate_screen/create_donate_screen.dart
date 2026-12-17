@@ -79,7 +79,7 @@ class _CreateDonateScreenState extends State<CreateDonateScreen> {
           _emailController.text = data['email'] ?? '';
           _aboutController.text = data['about'] ?? '';
           _isWillingToDonate = data['willingToDonate'] ?? true;
-          _isEditing = false; // لو البيانات موجودة خليها عرض بس
+          // _isEditing = false; // لو البيانات موجودة خليها عرض بس
         });
       }
     } catch (e) {
@@ -420,24 +420,24 @@ class _CreateDonateScreenState extends State<CreateDonateScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // if (_isLoading) {
-    //   return const Scaffold(
-    //     body: Center(child: CircularProgressIndicator(color: primaryColor)),
-    //   );
-    // }
+    if (_isLoading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator(color: primaryColor)),
+      );
+    }
 
     return Scaffold(
       // backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
-        title: const Text(
-          'Create Donate Blood',
-          style: TextStyle(
-            fontSize: 25,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        title: const Text('Create Donate Blood'),
         centerTitle: true,
-        elevation: 0,
+        actions: [
+          if (!_isEditing)
+            IconButton(
+              icon: const Icon(Icons.edit),
+              onPressed: _startEditing,
+            ),
+        ],
       ),
       body: SafeArea(
         child: Form(
@@ -532,26 +532,6 @@ class _CreateDonateScreenState extends State<CreateDonateScreen> {
 
               _sectionTitle('About You'),
               _aboutField(),
-
-              _sectionTitle('Connect With Me'),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _socialButton(
-                    FontAwesomeIcons.facebookF,
-                    'https://www.facebook.com/',
-                  ),
-                  _socialButton(FontAwesomeIcons.twitter, 'https://x.com/'),
-                  _socialButton(
-                    FontAwesomeIcons.telegram,
-                    'https://telegram.org/',
-                  ),
-                  _socialButton(
-                    FontAwesomeIcons.linkedinIn,
-                    'https://www.linkedin.com/',
-                  ),
-                ],
-              ),
 
               const SizedBox(height: 30),
 

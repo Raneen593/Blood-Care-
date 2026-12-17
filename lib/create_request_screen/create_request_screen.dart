@@ -10,18 +10,21 @@ class CreateRequestScreen extends StatefulWidget {
 
 class _CreateRequestState extends State<CreateRequestScreen> {
   String? bloodType;
-  String? city;
   String? urgency;
-  final _hospitalController = TextEditingController(); // ضفنا الكونترولر هنا
+  final _hospitalController = TextEditingController() , cityController = TextEditingController(); // ضفنا الكونترولر هنا
 
   @override
   void dispose() {
     _hospitalController.dispose();
+    cityController.dispose();
     super.dispose();
   }
 
   Future<void> _submitRequest() async {
-    if (bloodType == null || city == null || urgency == null) {
+    if (bloodType == null ||
+        cityController.text.trim().isEmpty ||
+        _hospitalController.text.trim().isEmpty ||
+        urgency == null) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Please fill all fields')));
@@ -38,7 +41,7 @@ class _CreateRequestState extends State<CreateRequestScreen> {
     try {
       await FirebaseFirestore.instance.collection('requests').add({
         'bloodType': bloodType,
-        'city': city,
+        'city': cityController.text.trim(),
         'hospital': _hospitalController.text.trim(),
         'urgency': urgency,
         'userId': FirebaseAuth.instance.currentUser?.uid,
@@ -96,16 +99,12 @@ class _CreateRequestState extends State<CreateRequestScreen> {
             const SizedBox(height: 16),
             const Text('City', style: TextStyle(fontSize: 13)),
             const SizedBox(height: 8),
-            DropdownButtonFormField<String>(
-              value: city,
+            TextField(
+              controller:cityController ,
               decoration: const InputDecoration(
-                hintText: 'Select city',
+                hintText: 'City ',
                 border: OutlineInputBorder(),
               ),
-              items: ['Cairo', 'Giza', 'Alexandria', 'Mansoura']
-                  .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                  .toList(),
-              onChanged: (v) => setState(() => city = v),
             ),
             const SizedBox(height: 16),
             const Text('Hospital', style: TextStyle(fontSize: 13)),

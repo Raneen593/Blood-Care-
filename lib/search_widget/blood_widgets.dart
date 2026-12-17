@@ -104,7 +104,7 @@ class SearchField extends StatelessWidget {
 class RequestCard extends StatelessWidget {
   final String title;
   final String subtitle;
-  final bool phone;
+  final String?  phone;
   final String? date; // ضفنا التاريخ هنا
   final VoidCallback? onTap;
 
@@ -112,7 +112,7 @@ class RequestCard extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle = 'Hospital Name',
-    this.phone = false,
+    this.phone ,
     this.date, // ضفناه هنا
     this.onTap,
   });
@@ -156,7 +156,7 @@ class RequestCard extends StatelessWidget {
                 Row(
                   children: [
                     Icon(
-                      phone
+                      (phone!= null)
                           ? Icons.call_outlined
                           : Icons.local_hospital_outlined,
                       size: 12,
@@ -165,14 +165,14 @@ class RequestCard extends StatelessWidget {
                     const SizedBox(width: 5),
                     Expanded(
                       child: Text(
-                        phone ? '+88 01818 121212' : subtitle,
+                        phone ?? subtitle,
                         style: const TextStyle(fontSize: 9, color: muted),
                       ),
                     ),
                   ],
                 ),
                 // عرض التاريخ لو متمرر (مش بيظهر مع رقم الموبايل)
-                if (!phone && date != null) ...[
+                if (phone== null && date != null) ...[
                   const SizedBox(height: 4),
                   Row(
                     children: [

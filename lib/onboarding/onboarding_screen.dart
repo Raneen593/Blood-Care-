@@ -3,7 +3,7 @@ import 'package:untitled/login_screen/login_screen.dart';
 import 'package:untitled/widgets/custombutton.dart';
 
 import '../colors.dart';
-import 'onboarding_model.dart';
+
 import 'onboardingdata.dart';
 
 class OnboardingScreen extends StatefulWidget {
