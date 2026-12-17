@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/blood_group.dart';
+import 'blood_group.dart';
 import 'blood_widgets.dart';
 class searchModel extends StatelessWidget{
   @override

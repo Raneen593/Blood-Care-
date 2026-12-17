@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../search_screen/blood_search_screen.dart';
-import '../search_widget/blood_widgets.dart';
+import 'blood_widgets.dart';
 class bloodGroup extends StatelessWidget {
   bloodGroup({super.key});
   final groups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];

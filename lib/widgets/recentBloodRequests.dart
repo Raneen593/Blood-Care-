@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:untitled/blood_request_screen/blood_request_secreen.dart';
 import '../post_details_screen/post_details_screen.dart';
-import '../search_widget/blood_widgets.dart';
+import 'blood_widgets.dart';
 
 class RecentBloodRequest extends StatelessWidget {
   final String? group;

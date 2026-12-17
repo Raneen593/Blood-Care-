@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
 
 import '../post_details_screen/post_details_screen.dart';
-import '../search_widget/blood_widgets.dart';
+import '../widgets/blood_widgets.dart';
 
 class TagResultsScreen extends StatelessWidget {
   final String tag;

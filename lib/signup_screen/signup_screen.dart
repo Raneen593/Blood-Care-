@@ -1,7 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:untitled/search_widget/blood_widgets.dart';
+import 'package:untitled/widgets/blood_widgets.dart';
 import 'package:untitled/signup_screen/varify_mail.dart';
 import '../widgets/custombutton.dart';
 

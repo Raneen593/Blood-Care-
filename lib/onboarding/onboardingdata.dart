@@ -16,16 +16,16 @@ final List<OnboardingModel> onboardingData = [
   OnboardingModel(
     imagePath: 'assets/images/donate_blood.png',
     title: 'Donate Blood',
-    description: 'sed quia non numquam eius modi tempora labore et dolore magnam aliquam.',
+    description: 'Your blood donation can make a difference and give someone another chance at life.',
   ),
   OnboardingModel(
     imagePath: 'assets/images/save_lifes.png',
     title: 'Save Lifes',
-    description: 'sed quia non numquam eius modi tempora labore et dolore magnam aliquam.',
+    description: 'A single blood donation can save lives and bring hope to patients in need.',
   ),
   OnboardingModel(
     imagePath: 'assets/images/connect_community.png',
     title: 'Get Connect Community',
-    description: 'sed quia non numquam eius modi tempora labore et dolore magnam aliquam.',
+    description: 'Join a caring community of donors and people who believe in helping others.',
   ),
 ];

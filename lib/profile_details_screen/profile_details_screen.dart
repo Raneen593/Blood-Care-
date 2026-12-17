@@ -36,10 +36,7 @@ class ProfileDetailsScreen extends StatelessWidget {
           elevation: 0,
           title: Text(
             isMyProfile ? 'My Profile' : ' Profile Details',
-            style: TextStyle(
-              fontSize: 25,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
           ),
           centerTitle: true,
         ),
@@ -182,11 +179,11 @@ class ProfileDetailsScreen extends StatelessWidget {
                             ),
                             // عشان ما يظهرش لكل الناس
                             if (isMyProfile)
-                            _buildInfoRow(
-                              Icons.email_outlined,
-                              'Email',
-                              userData?['email']?.toString() ?? 'Not set',
-                            ),
+                              _buildInfoRow(
+                                Icons.email_outlined,
+                                'Email',
+                                userData?['email']?.toString() ?? 'Not set',
+                              ),
                             const SizedBox(height: 20),
                             const Text(
                               'About User',

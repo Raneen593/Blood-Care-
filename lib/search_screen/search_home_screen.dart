@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../search_widget/blood_widgets.dart';
-import '../search_widget/searchfield.dart';
+import '../widgets/blood_widgets.dart';
+import '../widgets/searchfield.dart';
 import '../widgets/blood_group.dart';
 import '../widgets/recentBloodRequests.dart';
 import '../widgets/recent_donar.dart';

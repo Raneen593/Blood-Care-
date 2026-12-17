@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:untitled/authWrapper.dart';
 
 import '../colors.dart';
-import '../onboarding/onboarding_screen.dart';
-
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 

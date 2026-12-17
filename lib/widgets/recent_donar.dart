@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:untitled/blood_donar/bloodDonarScreen.dart';
 import '../profile_details_screen/profile_details_screen.dart';
-import '../search_widget/blood_widgets.dart';
+import 'blood_widgets.dart';
 
 class RecentDonar extends StatelessWidget {
   final String? group;

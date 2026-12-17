@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
-
 import '../profile_details_screen/profile_details_screen.dart';
 import '../widgets/custombutton.dart'; // ضفنا الاستدعاء ده عشان نروح للبروفايل
 
@@ -32,10 +31,7 @@ class PostDetailsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Post Details',
-          style: TextStyle(
-            fontSize: 25,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         elevation: 0,
