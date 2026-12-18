@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:untitled/widgets/recentBloodRequests.dart';
-import 'package:untitled/widgets/recent_donar.dart';
+import 'package:BloodCare/widgets/recentBloodRequests.dart';
+import 'package:BloodCare/widgets/recent_donar.dart';
 import '../widgets/blood_widgets.dart';
 class BloodSearchScreen extends StatelessWidget {
   final String group;

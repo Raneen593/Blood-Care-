@@ -1,8 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:untitled/home/home.dart';
-import 'package:untitled/search_screen/search_home_screen.dart';
-import 'package:untitled/more/more_screen.dart';
+import 'package:BloodCare/home/home.dart';
+import 'package:BloodCare/search_screen/search_home_screen.dart';
+import 'package:BloodCare/more/more_screen.dart';
 import '../widgets/bottom_nav_bar.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

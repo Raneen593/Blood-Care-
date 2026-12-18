@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:untitled/widgets/recent_donar.dart';
+import 'package:BloodCare/widgets/recent_donar.dart';
 
 class BloodDonarSecreen extends StatefulWidget {
   const BloodDonarSecreen({super.key});

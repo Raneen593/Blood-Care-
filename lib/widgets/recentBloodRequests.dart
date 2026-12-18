@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:untitled/blood_request_screen/blood_request_secreen.dart';
+import 'package:BloodCare/blood_request_screen/blood_request_secreen.dart';
 import '../post_details_screen/post_details_screen.dart';
 import 'blood_widgets.dart';
 

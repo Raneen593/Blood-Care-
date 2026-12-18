@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:untitled/authWrapper.dart';
+import 'package:BloodCare/authWrapper.dart';
 
 import '../colors.dart';
 class SplashScreen extends StatefulWidget {

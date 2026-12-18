@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
 
+import '../post_details_screen/post_details_screen.dart';
+
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
@@ -54,11 +56,13 @@ class NotificationScreen extends StatelessWidget {
 
           final docs = snapshot.data!.docs;
 
+
           return ListView.builder(
             padding: const EdgeInsets.all(20),
             itemCount: docs.length,
             itemBuilder: (context, index) {
-              final data = docs[index].data() as Map<String, dynamic>;
+              final doc = docs[index];
+              final data = doc.data() as Map<String, dynamic>;
 
               // تنسيق التاريخ
               String timeStr = 'Just now';
@@ -68,12 +72,15 @@ class NotificationScreen extends StatelessWidget {
               }
 
               return _buildNotificationItem(
+                context: context,
+                doc: doc,
                 title: 'New Blood Request 🩸',
                 subtitle:
                     'Someone needs ${data['bloodType']} blood at ${data['hospital']} in ${data['city']}.',
                 time: timeStr,
                 color: const Color(0xFFE53935),
                 icon: Icons.water_drop,
+
               );
             },
           );
@@ -83,13 +90,27 @@ class NotificationScreen extends StatelessWidget {
   }
 
   Widget _buildNotificationItem({
+    required BuildContext context,
+    required QueryDocumentSnapshot doc,
     required String title,
     required String subtitle,
     required String time,
     required Color color,
     required IconData icon,
   }) {
-    return Container(
+
+    return InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => PostDetailsScreen(
+                requestDoc: doc,
+              ),
+            ),
+          );
+        },
+        child: Container(
       margin: const EdgeInsets.only(bottom: 20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,6 +149,6 @@ class NotificationScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

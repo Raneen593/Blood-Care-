@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:untitled/login_screen/login_screen.dart';
-import 'package:untitled/widgets/custombutton.dart';
+import 'package:BloodCare/login_screen/login_screen.dart';
+import 'package:BloodCare/widgets/custombutton.dart';
 
 import '../colors.dart';
 

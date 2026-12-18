@@ -1,8 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:untitled/widgets/blood_widgets.dart';
-import 'package:untitled/signup_screen/varify_mail.dart';
+import 'package:BloodCare/widgets/blood_widgets.dart';
+import 'package:BloodCare/signup_screen/varify_mail.dart';
 import '../widgets/custombutton.dart';
 
 class SignupScreen extends StatefulWidget {
