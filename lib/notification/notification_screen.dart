@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
-
 import '../post_details_screen/post_details_screen.dart';
 
 class NotificationScreen extends StatelessWidget {

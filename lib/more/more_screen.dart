@@ -1,13 +1,12 @@
+import 'package:BloodCare/profile_details_screen/profile_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-
 import '../create_request_screen/create_request_screen.dart';
 import '../create_donate_screen/create_donate_screen.dart';
 import '../inbox/inbox_screen.dart';
 import '../login_screen/login_screen.dart';
 import 'organization_screen.dart';
-// import 'volunteer_screen.dart';
 import 'ambulance_screen.dart';
 import 'tags_screen.dart';
 import 'donate_us_screen.dart';
@@ -16,9 +15,10 @@ class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    // بنجيب الـ ID بتاع المستخدم اللي داخل دلوقتي
+  Widget build(BuildContext context)  {
+    //  ID بتاع المستخدم اللي داخل دلوقتي
     final uid = FirebaseAuth.instance.currentUser?.uid;
+
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -54,7 +54,7 @@ class MoreScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // 1. كارت البروفايل (بيجيب الداتا الحقيقية من الفايربيز)
+            // 1. كارت البروفايل
             StreamBuilder<DocumentSnapshot>(
               stream: FirebaseFirestore.instance
                   .collection('donors')
@@ -63,14 +63,26 @@ class MoreScreen extends StatelessWidget {
               builder: (context, snapshot) {
                 String name = 'User Name';
                 String blood = 'Blood Group: ?';
-
+                final doc = snapshot.data;
                 if (snapshot.hasData && snapshot.data!.exists) {
                   final data = snapshot.data!.data() as Map<String, dynamic>;
                   name = data['name'] ?? 'User Name';
                   blood = 'Blood Group: ${data['blood'] ?? '?'}';
                 }
 
-                return Container(
+                return InkWell(
+                    onTap: () {
+                      if (doc == null || !doc.exists) return;
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ProfileDetailsScreen(
+                          ),
+                        ),
+                      );
+                    },
+                    child:Container(
+
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 20),
                   decoration: BoxDecoration(
@@ -107,7 +119,7 @@ class MoreScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                );
+                ));
               },
             ),
             const SizedBox(height: 24),
